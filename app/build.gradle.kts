@@ -21,7 +21,7 @@ android {
         applicationId = "ch.rolfwalker.shiftplanner"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2026120101
+        versionCode = 2026120102
         versionName = "1.0"
         // In-app update: latest GitHub release of this repository
         buildConfigField("String", "UPDATE_API", "\"https://api.github.com/repos/rolfwalker71-commits/AndroidSchichtplaner/releases/latest\"")
