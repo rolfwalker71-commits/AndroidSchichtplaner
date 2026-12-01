@@ -145,11 +145,17 @@ internal fun WidgetContent(kind: WidgetKind, snap: WidgetSnapshot, c: WidgetConf
             else -> WeekList(snap, c)
         }
         WidgetKind.EXTRA_LARGE -> if (c.extraLarge == "week") WeekTiles(snap, c) else MonthGrid(snap, c, extraLarge = true)
+        WidgetKind.LOCK_RECT -> LockRectangular(snap, c)
+        WidgetKind.LOCK_CIRCLE -> LockCircular(snap, c)
     }
 }
 
 /** Background color of the widget (the medium widget is white in light and dark mode, like on iOS). */
-internal fun backgroundFor(kind: WidgetKind): GColor = if (kind == WidgetKind.MEDIUM) LightOnly.background else DayNight.background
+internal fun backgroundFor(kind: WidgetKind): GColor = when (kind) {
+    WidgetKind.MEDIUM -> LightOnly.background
+    WidgetKind.LOCK_RECT, WidgetKind.LOCK_CIRCLE -> LockBackground
+    else -> DayNight.background
+}
 
 // ---- Small ---------------------------------------------------------------------------------------------------------
 

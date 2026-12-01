@@ -26,6 +26,11 @@ class MainActivity : ComponentActivity() {
             // Like RootView.swift: placeholder images on all types without an image.
             for (t in Store.types) if (!t.hasImage) ch.rolfwalker.shiftplanner.ai.ShiftImageService.placeholder(t)?.let { Store.setImage(t.uuid, it) }
         }
+        // Debug: `--es pinWidget LockRectWidgetReceiver` asks the launcher to place a widget (for testing layouts).
+        if (BuildConfig.DEBUG) intent?.getStringExtra("pinWidget")?.let { name ->
+            getSystemService(android.appwidget.AppWidgetManager::class.java)
+                ?.requestPinAppWidget(android.content.ComponentName(this, "ch.rolfwalker.shiftplanner.widget.$name"), null, null)
+        }
         handle(intent)
         setContent {
             ShiftTheme {

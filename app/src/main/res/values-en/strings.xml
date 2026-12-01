@@ -9,4 +9,8 @@
     <string name="widget_desc_medium">Today and tomorrow or the week</string>
     <string name="widget_desc_large">Week, two weeks or month</string>
     <string name="widget_desc_month">Month with shift images or the week as tiles</string>
+    <string name="widget_lock_rect">Lock screen</string>
+    <string name="widget_lock_circle">Lock screen round</string>
+    <string name="widget_desc_lock_rect">Next shift with image, time and alarm</string>
+    <string name="widget_desc_lock_circle">Next shift as a circle</string>
 </resources>

@@ -51,6 +51,8 @@ class WidgetConfigActivity : ComponentActivity() {
             provider.endsWith("SmallWidgetReceiver") -> WidgetKind.SMALL
             provider.endsWith("MediumWidgetReceiver") -> WidgetKind.MEDIUM
             provider.endsWith("MonthWidgetReceiver") -> WidgetKind.EXTRA_LARGE
+            provider.endsWith("LockRectWidgetReceiver") -> WidgetKind.LOCK_RECT
+            provider.endsWith("LockCircleWidgetReceiver") -> WidgetKind.LOCK_CIRCLE
             else -> WidgetKind.LARGE
         }
         val initial = WidgetConfStore.load(this, appWidgetId)
@@ -79,8 +81,10 @@ class WidgetConfigActivity : ComponentActivity() {
                         WidgetKind.MEDIUM -> Triple(L("Layout mittel"), listOf("twoDays" to L("Heute & Morgen"), "week" to L("Woche")), conf.medium)
                         WidgetKind.LARGE -> Triple(L("Layout gross"), listOf("week" to L("Woche"), "twoWeeks" to L("2 Wochen"), "month" to L("Monat")), conf.large)
                         WidgetKind.EXTRA_LARGE -> Triple(tr("Layout extra gross", "Extra large layout"), listOf("month" to L("Monat"), "week" to L("Woche")), conf.extraLarge)
+                        // Lock screen widgets have a single layout (like the iOS accessories).
+                        WidgetKind.LOCK_RECT, WidgetKind.LOCK_CIRCLE -> Triple("", emptyList<Pair<String, String>>(), "")
                     }
-                    section(header = header) {
+                    if (options.isNotEmpty()) section(header = header) {
                         options.forEachIndexed { i, (id, title) ->
                             Choice(title, selected == id) {
                                 change(when (kind) {
@@ -88,6 +92,7 @@ class WidgetConfigActivity : ComponentActivity() {
                                     WidgetKind.MEDIUM -> conf.copy(medium = id)
                                     WidgetKind.LARGE -> conf.copy(large = id)
                                     WidgetKind.EXTRA_LARGE -> conf.copy(extraLarge = id)
+                                    else -> conf
                                 })
                             }
                             if (i < options.lastIndex) RowDivider()

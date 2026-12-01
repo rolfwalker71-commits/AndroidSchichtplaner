@@ -10,4 +10,8 @@
     <string name="widget_desc_medium">Heute und morgen oder die Woche</string>
     <string name="widget_desc_large">Woche, zwei Wochen oder Monat</string>
     <string name="widget_desc_month">Monat mit Schichtbildern oder die Woche als Kacheln</string>
+    <string name="widget_lock_rect">Sperrbildschirm</string>
+    <string name="widget_lock_circle">Sperrbildschirm rund</string>
+    <string name="widget_desc_lock_rect">Nächste Schicht mit Bild, Zeit und Wecker</string>
+    <string name="widget_desc_lock_circle">Nächste Schicht als Kreis</string>
 </resources>

@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
@@ -37,16 +38,20 @@ import java.time.ZoneId
 /*
  * Home screen widgets (port of ShiftWidget.swift / ShiftplannerWidgetBundle.swift).
  * iOS: one widget kind with the families small, medium, large, extra large (iPad) and three lock screen accessories.
- * Android: one widget per family; the lock screen accessories have no Android equivalent.
+ * Android: one widget per family. The lock screen accessories (rectangular, circular) are own widgets with the
+ * "keyguard" category, so Android 16+ can place them on the lock screen (and on the home screen everywhere).
+ * The inline accessory has no Android counterpart (the status bar shows the alarm icon instead).
  */
 
-internal enum class WidgetKind { SMALL, MEDIUM, LARGE, EXTRA_LARGE }
+internal enum class WidgetKind { SMALL, MEDIUM, LARGE, EXTRA_LARGE, LOCK_RECT, LOCK_CIRCLE }
 
 // Each kind has its own GlanceAppWidget class: Glance finds the placed widgets of a kind by that class.
 class SmallShiftWidget : ShiftWidget(WidgetKind.SMALL)
 class MediumShiftWidget : ShiftWidget(WidgetKind.MEDIUM)
 class LargeShiftWidget : ShiftWidget(WidgetKind.LARGE)
 class MonthShiftWidget : ShiftWidget(WidgetKind.EXTRA_LARGE)
+class LockRectShiftWidget : ShiftWidget(WidgetKind.LOCK_RECT)
+class LockCircleShiftWidget : ShiftWidget(WidgetKind.LOCK_CIRCLE)
 
 /** Receivers make sure the app's stores are loaded before Glance renders. */
 abstract class ShiftWidgetReceiver : GlanceAppWidgetReceiver() {
@@ -70,6 +75,8 @@ class SmallWidgetReceiver : ShiftWidgetReceiver() { override val glanceAppWidget
 class MediumWidgetReceiver : ShiftWidgetReceiver() { override val glanceAppWidget: GlanceAppWidget = MediumShiftWidget() }
 class LargeWidgetReceiver : ShiftWidgetReceiver() { override val glanceAppWidget: GlanceAppWidget = LargeShiftWidget() }
 class MonthWidgetReceiver : ShiftWidgetReceiver() { override val glanceAppWidget: GlanceAppWidget = MonthShiftWidget() }
+class LockRectWidgetReceiver : ShiftWidgetReceiver() { override val glanceAppWidget: GlanceAppWidget = LockRectShiftWidget() }
+class LockCircleWidgetReceiver : ShiftWidgetReceiver() { override val glanceAppWidget: GlanceAppWidget = LockCircleShiftWidget() }
 
 open class ShiftWidget internal constructor(private val kind: WidgetKind) : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
@@ -84,7 +91,7 @@ open class ShiftWidget internal constructor(private val kind: WidgetKind) : Glan
             val conf = WidgetConfStore.load(context, appWidgetId)
             val snap = WidgetSnapshot.load(conf)
             Box(
-                GlanceModifier.fillMaxSize().appWidgetBackground().background(backgroundFor(kind)).cornerRadius(WidgetCorner)
+                GlanceModifier.fillMaxSize().appWidgetBackground().background(backgroundFor(kind)).cornerRadius(if (kind == WidgetKind.LOCK_CIRCLE) 200.dp else WidgetCorner)
                     .clickable(actionStartActivity(open)),
             ) {
                 WidgetContent(kind, snap, conf)
@@ -100,7 +107,7 @@ object Widgets {
     internal val tick = mutableIntStateOf(0)
     internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private fun all(): List<ShiftWidget> = listOf(SmallShiftWidget(), MediumShiftWidget(), LargeShiftWidget(), MonthShiftWidget())
+    private fun all(): List<ShiftWidget> = listOf(SmallShiftWidget(), MediumShiftWidget(), LargeShiftWidget(), MonthShiftWidget(), LockRectShiftWidget(), LockCircleShiftWidget())
 
     /** Refreshes every placed widget of every kind (called by SyncCoordinator after plan, alarm or setting changes). */
     fun updateAll(context: Context) {

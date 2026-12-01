@@ -12,7 +12,7 @@ Gradle-Projekt ohne Android Studio. Java 21 (Temurin), Android-SDK unter `~/Libr
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 ./gradlew assembleDebug                      # Debug-APK
 sh scripts/build-apk.sh 2026120102           # signierte Release-APK nach ../androidShiftplanner-<Version>-<Build>.apk
-sh scripts/release.sh 2026120102 "Was ist neu"   # bauen, committen, taggen, pushen, GitHub-Release mit APK
+sh scripts/release.sh 2026120102 "Was ist neu"   # bauen, APK nach apk/ legen, committen, taggen, pushen, GitHub-Release mit APK + icon.png
 python3 scripts/gen-strings.py               # core/Strings.kt aus dem iOS-String-Catalog neu erzeugen
 ```
 
@@ -27,7 +27,7 @@ Paket `ch.rolfwalker.shiftplanner`, ein Modul.
 - Texte: Schlüssel sind die deutschen iOS-Texte; Englisch kommt aus `core/Strings.kt` (generiert aus `Localizable.xcstrings`, nicht von Hand ändern). Android-spezifische Formulierungen für iOS-Begriffe (Dynamic Island, iOS-Kalender …) stehen in `core/AndroidTexts.kt` und haben Vorrang.
 - `services/SyncCoordinator`: jede Planänderung (Store, entprellt) und jeder App-Start läuft hier durch: Mitteilungen, Kalender, laufende Schicht, Wecker, Widgets. Neue Seiteneffekte dort einhängen.
 - `services/` + `notify/`: `NotificationService` (exakte AlarmManager-Alarme, Vortag/Dienstbeginn/«Wie geplant» nach Schichtende), `AlarmService` (eigene Wecker mit `setAlarmClock`, Vollbild-`AlarmActivity`, Klingeln über `AlarmRingService`, klingelt auch lautlos/DND; erscheinen nicht in der Uhr-App), `CalendarSync` (CalendarContract, Marker `shiftplanner:yyyy-MM-dd` in der Beschreibung), `LiveShift` (laufende Schicht als Mitteilung, ab Android 16 Live Update), `BootReceiver`.
-- `widget/`: Glance-Widgets klein, mittel, gross, Monat; Einstellungen pro Widget in `WidgetConfigActivity`.
+- `widget/`: Glance-Widgets klein, mittel, gross, Monat sowie Sperrbildschirm (rechteckig, rund; Port der iOS-Accessory-Widgets). Alle haben die Kategorie `keyguard`, damit Android 16+ sie auf dem Sperrbildschirm zulässt. Einstellungen pro Widget in `WidgetConfigActivity`. Debug: `--es pinWidget LockRectWidgetReceiver` beim Start fordert das Platzieren eines Widgets an.
 - `data/`: Backup (JSON kompatibel zum iOS-`BackupFile`, Austausch iPhone ↔ Android), Export (PDF, PNG, ICS), PDF-Import (pdfbox-Textebene + PdfRenderer-Farbanalyse + kleine Vorlagen-OCR für Code-Bilder), `PlanShare` (Plan teilen per `.shiftplan`-Datei über Messenger, Empfang über Intent-Filter/`IncomingActivity`).
 - `ai/`: OpenAI-Bilder und Plan-Assistent (Schlüssel AES/GCM im Android Keystore), Platzhalterbilder aus `assets/placeholders/`.
 - `update/`: In-App-Update aus den GitHub-Releases (wie androidHockey); scheitert still, solange das Repo privat ist.
