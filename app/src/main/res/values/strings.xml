@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shiftplanner</string>
+    <string name="widget_small">Schicht heute</string>
+    <string name="widget_medium">Nächste Schichten</string>
+    <string name="widget_large">Woche</string>
+    <string name="widget_month">Monat</string>
+    <string name="widget_desc">Deine Schichten auf dem Startbildschirm</string>
+    <string name="widget_desc_small">Nächste Schicht, heute oder Countdown</string>
+    <string name="widget_desc_medium">Heute und morgen oder die Woche</string>
+    <string name="widget_desc_large">Woche, zwei Wochen oder Monat</string>
+    <string name="widget_desc_month">Monat mit Schichtbildern oder die Woche als Kacheln</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static app shortcuts (long-press the app icon). Replaces the Siri/Shortcuts intents of iOS (agent D). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="tab_today"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_today"
+        android:shortcutShortLabel="@string/shortcut_today">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="shiftplanner://tab/0"
+            android:targetPackage="ch.rolfwalker.shiftplanner"
+            android:targetClass="ch.rolfwalker.shiftplanner.ui.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tab_week"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_week"
+        android:shortcutShortLabel="@string/shortcut_week">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="shiftplanner://tab/1"
+            android:targetPackage="ch.rolfwalker.shiftplanner"
+            android:targetClass="ch.rolfwalker.shiftplanner.ui.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tab_month"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_month"
+        android:shortcutShortLabel="@string/shortcut_month">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="shiftplanner://tab/2"
+            android:targetPackage="ch.rolfwalker.shiftplanner"
+            android:targetClass="ch.rolfwalker.shiftplanner.ui.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tab_plan"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_plan"
+        android:shortcutShortLabel="@string/shortcut_plan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="shiftplanner://tab/3"
+            android:targetPackage="ch.rolfwalker.shiftplanner"
+            android:targetClass="ch.rolfwalker.shiftplanner.ui.MainActivity" />
+    </shortcut>
+</shortcuts>

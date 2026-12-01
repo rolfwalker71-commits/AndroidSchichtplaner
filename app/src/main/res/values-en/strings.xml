@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small">Today\'s shift</string>
+    <string name="widget_medium">Next shifts</string>
+    <string name="widget_large">Week</string>
+    <string name="widget_month">Month</string>
+    <string name="widget_desc">Your shifts on the home screen</string>
+    <string name="widget_desc_small">Next shift, today or countdown</string>
+    <string name="widget_desc_medium">Today and tomorrow or the week</string>
+    <string name="widget_desc_large">Week, two weeks or month</string>
+    <string name="widget_desc_month">Month with shift images or the week as tiles</string>
+</resources>

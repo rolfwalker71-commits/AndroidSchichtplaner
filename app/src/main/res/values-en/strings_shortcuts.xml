@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_today">Today</string>
+    <string name="shortcut_week">Week</string>
+    <string name="shortcut_month">Month</string>
+    <string name="shortcut_plan">Plan</string>
+</resources>

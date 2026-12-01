@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App shortcut labels (agent D); same texts as the tabs -->
+<resources>
+    <string name="shortcut_today">Heute</string>
+    <string name="shortcut_week">Woche</string>
+    <string name="shortcut_month">Monat</string>
+    <string name="shortcut_plan">Einteilen</string>
+</resources>

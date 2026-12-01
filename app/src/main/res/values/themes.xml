@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Shiftplanner" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+    <style name="Theme.Shiftplanner.Alarm" parent="Theme.Shiftplanner">
+        <item name="android:showWhenLocked">true</item>
+        <item name="android:turnScreenOn">true</item>
+    </style>
+    <color name="background">#F2F2F7</color>
+    <color name="accent">#FF9500</color>
+</resources>

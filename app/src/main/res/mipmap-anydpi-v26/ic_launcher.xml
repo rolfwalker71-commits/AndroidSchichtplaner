@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The iOS icon is full-bleed: stretched copy as background, the whole icon inset into the safe zone on top -->
+    <background android:drawable="@drawable/ic_launcher_fg" />
+    <foreground>
+        <inset android:drawable="@drawable/ic_launcher_fg" android:inset="16%" />
+    </foreground>
+</adaptive-icon>
