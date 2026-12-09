@@ -2,6 +2,11 @@
 
 Stand: 01.12.2026 14:27
 
+## Neuer Signierschlüssel (09.12.2026)
+Ab Build 2026120901 ist die App mit einem neuen Schlüssel signiert, weil der Mac nicht erreichbar war. Er liegt auf dem
+Windows-PC unter `C:/Users/rolf/Android/keys/shiftplanner/`. Den alten Mac-Schlüssel nicht mehr für Releases verwenden.
+Installationen bis Build 2026120102 müssen einmal deinstalliert werden (vorher Backup exportieren).
+
 ## Ziel
 Native Android-App (Kotlin, Jetpack Compose) zur persönlichen Schichtplanung, ein 1:1-Nachbau der iOS-App
 `../../iOS/iosShiftPlanner` mit denselben Bildschirmen, Texten und Regeln. Dazu kommen Widgets, Mitteilungen und
