@@ -148,6 +148,8 @@ object Ringer {
             .setOngoing(true)
             .setAutoCancel(false)
             .addAction(0, stopLabel(), stop)
+            // Android 14+ lets the user swipe away ongoing notifications: that must silence the alarm too.
+            .setDeleteIntent(stop)
             .build()
     }
 

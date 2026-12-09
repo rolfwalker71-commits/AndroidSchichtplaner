@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import ch.rolfwalker.shiftplanner.BuildConfig
 import ch.rolfwalker.shiftplanner.core.Settings
 import ch.rolfwalker.shiftplanner.core.Store
+import ch.rolfwalker.shiftplanner.notify.AlarmActivity
+import ch.rolfwalker.shiftplanner.notify.Ringer
 import ch.rolfwalker.shiftplanner.services.SyncCoordinator
 import ch.rolfwalker.shiftplanner.ui.screens.OnboardingScreen
 
@@ -48,6 +50,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Opening the app must always offer «Stopp»: the alarm notification may be hidden or the screen dismissed.
+        if (Ringer.ringing != null) startActivity(Intent(this, AlarmActivity::class.java))
         SyncCoordinator.run(this)
     }
 

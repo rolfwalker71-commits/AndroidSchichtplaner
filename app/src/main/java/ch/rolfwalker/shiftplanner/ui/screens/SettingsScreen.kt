@@ -1,5 +1,7 @@
 package ch.rolfwalker.shiftplanner.ui.screens
 
+import androidx.core.app.NotificationManagerCompat
+import ch.rolfwalker.shiftplanner.notify.Channels
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -199,6 +201,16 @@ fun SettingsScreen() {
                     }
                 }
                 if (enabled) {
+                    // Without the notification the alarm rings, but neither «Stopp» nor the full screen appears.
+                    val alarmChannelOff = NotificationManagerCompat.from(ctx).getNotificationChannelCompat(Channels.ALARM)
+                        ?.importance == NotificationManagerCompat.IMPORTANCE_NONE
+                    if (!NotificationService.isAuthorized(ctx) || alarmChannelOff) {
+                        RowDivider()
+                        DeniedBlock(
+                            if (Lang.current == AppLanguage.EN) "Notifications for alarms are off: a ringing alarm shows no Stop button. Open the app to stop it."
+                            else "Mitteilungen für Wecker sind ausgeschaltet: Ein klingelnder Wecker zeigt keine Stopp-Taste. Zum Stoppen die App öffnen.",
+                        ) { openNotificationSettings(ctx) }
+                    }
                     if (!AlarmService.canUseFullScreen(ctx)) {
                         RowDivider()
                         ListRow(
