@@ -10,11 +10,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import ch.rolfwalker.shiftplanner.BuildConfig
 import ch.rolfwalker.shiftplanner.core.Settings
 import ch.rolfwalker.shiftplanner.core.Store
+import ch.rolfwalker.shiftplanner.services.ServerSync
 import ch.rolfwalker.shiftplanner.services.SyncCoordinator
 import ch.rolfwalker.shiftplanner.ui.screens.OnboardingScreen
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,6 +38,12 @@ class MainActivity : ComponentActivity() {
                 ?.requestPinAppWidget(android.content.ComponentName(this, "ch.rolfwalker.shiftplanner.widget.$name"), null, null)
         }
         handle(intent)
+        // While the app is visible, changes from other devices arrive within a minute.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) { ServerSync.sync(); delay(60_000) }
+            }
+        }
         setContent {
             ShiftTheme {
                 // Language and formats apply everywhere: rebuild the UI when they change (like `.id(...)` on iOS).

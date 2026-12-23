@@ -42,6 +42,10 @@ internal object AndroidTexts {
             ("Zeigt die laufende Schicht mit Restzeit als Mitteilung, auch auf dem Sperrbildschirm. Sie startet automatisch zum Dienstbeginn."
                 to "Shows the running shift with the remaining time as a notification, also on the lock screen. It starts automatically when your shift begins."),
         // Help cards
+        "Mehrere Geräte" to ("Mehrere Geräte" to "Several devices"),
+        "Unter Mehr › Einstellungen › Server verbindest du die App mit deinem Server. Alle verbundenen Geräte zeigen dann dieselben Schichten und Bilder. Ohne Internet planst du weiter, der Abgleich folgt später." to
+            ("Unter Mehr › Einstellungen › Server verbindest du die App mit deinem Server. Alle verbundenen Geräte zeigen dann dieselben Schichten und Bilder. Ohne Internet planst du weiter, der Abgleich folgt später."
+                to "Under More › Settings › Server you connect the app to your server. All connected devices then show the same shifts and images. Without internet you keep planning; syncing follows later."),
         "Unter Einteilen eine Schichtart wählen und Tage antippen. Auf dem iPad kannst du die Art auch auf einen Tag ziehen." to
             ("Unter Einteilen eine Schichtart wählen und Tage antippen." to "Under Plan, choose a shift type and tap the days."),
         "Die App trägt deine Schichten in einen Kalender ein (iCloud, Google, CalDAV, Exchange). Änderungen werden sofort übernommen." to

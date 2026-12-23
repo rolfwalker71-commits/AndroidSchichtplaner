@@ -44,6 +44,13 @@ automatische Wecker.
 - **In-App-Update** (`update/`): Es liest `releases/latest` aus dem nun öffentlichen Repo. Die API antwortet mit HTTP 200.
   **Den Update-Ablauf in der App habe ich noch nicht durchgespielt.**
 
+## Server-Abgleich (Stand 23.12.2026, noch nicht veröffentlicht)
+- Schichten, Schichtarten und Bilder werden über den Server abgeglichen (Einstellungen › Server, Code aus der Web-Version).
+- **Geprüft mit zwei Emulatoren und einem lokalen Testserver:** Änderungen in beide Richtungen, offline, im Hintergrund, Datenverlust auf einem Gerät, Zielkalender je Tag genau ein Eintrag.
+- **Nicht geprüft:** echtes Gerät, Live-Server, Google- oder CalDAV-Konto als Zielkalender.
+- Reihenfolge: zuerst den Server aktualisieren, dann die App veröffentlichen.
+- Behoben: Tippen in «Einteilen» trug nichts ein (`onTap = ::apply` behielt die erste Auswahl).
+
 ## Offene Punkte
 - Nicht auf einem echten Gerät geprüft:
   - Widgets auf dem Sperrbildschirm
@@ -67,8 +74,8 @@ automatische Wecker.
 3. Das In-App-Update mit einer installierten älteren Version gegen ein neueres Release testen.
 
 ## Entscheidungen
-- **Kein iCloud und kein Server:** Plan teilen läuft nur von Android zu Android, per `.shiftplan`-Datei über einen Messenger.
-  Der vorhandene Server `../../Web/shiftplanner` («Schichtklar») wird vorerst bewusst nicht genutzt (Entscheid von Rolf).
+- **Server für mehrere Geräte:** Rolf hat im Dezember 2026 entschieden, den Server `../../Web/shiftplanner` («Schichtklar») zu nutzen: ein gemeinsamer Plan, zuerst nur Android.
+  Weiterhin kein iCloud. Plan teilen mit anderen Personen läuft per `.shiftplan`-Datei über einen Messenger.
 - **Eigene Wecker:** Die Wecker laufen über `setAlarmClock` mit eigener Klingel-Activity. Die Wecker-App von Android kennt keine Schnittstelle, über die man dort automatisch Wecker anlegen und wieder löschen kann.
   Deshalb erscheinen diese Wecker nicht in der Uhr-App.
 - **Öffentliches Repo:** Das Repo ist seit 01.12.2026 öffentlich, damit repohub und das In-App-Update die Releases ohne Token finden.

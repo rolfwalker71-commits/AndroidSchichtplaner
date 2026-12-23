@@ -8,6 +8,7 @@ import ch.rolfwalker.shiftplanner.core.ShiftImages
 import ch.rolfwalker.shiftplanner.core.Store
 import ch.rolfwalker.shiftplanner.data.PlanShare
 import ch.rolfwalker.shiftplanner.services.NotificationService
+import ch.rolfwalker.shiftplanner.services.ServerSync
 import ch.rolfwalker.shiftplanner.services.SyncCoordinator
 
 class ShiftplannerApp : Application() {
@@ -33,10 +34,12 @@ class ShiftplannerApp : Application() {
                 SharedPlanStore.init(context)
                 // Remove burnt-in black/white image corners once (RootView.swift).
                 ch.rolfwalker.shiftplanner.ai.ImageCornerCleaner.migrate(Store.types)
-                Store.onChange = { SyncCoordinator.run(context) }
+                ServerSync.init(context)
+                Store.onChange = { SyncCoordinator.run(context); ServerSync.onLocalChange(context) }
                 NotificationService.createChannels(context)
                 PlanShare.install(context)
                 initialised = true
+                ServerSync.schedule(context)
             }
         }
     }

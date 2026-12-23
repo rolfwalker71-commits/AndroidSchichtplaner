@@ -5,9 +5,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.IosShare
-import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,18 +26,17 @@ import ch.rolfwalker.shiftplanner.core.L
 import ch.rolfwalker.shiftplanner.data.Backup
 import ch.rolfwalker.shiftplanner.data.FileShare
 import ch.rolfwalker.shiftplanner.data.tr
+import ch.rolfwalker.shiftplanner.services.ServerSync
 import ch.rolfwalker.shiftplanner.ui.ListRow
+import ch.rolfwalker.shiftplanner.ui.LocalNav
 import ch.rolfwalker.shiftplanner.ui.RowDivider
 import ch.rolfwalker.shiftplanner.ui.Section
 import ch.rolfwalker.shiftplanner.ui.Tok
 import ch.rolfwalker.shiftplanner.ui.ToggleRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.ui.Alignment
 
 /**
- * Settings sections "Synchronisierung" and "Backup" (DataSection.swift). There is no iCloud on Android: the data stays
- * on this device; moving it (also from/to the iPhone) works with the backup, which is compatible with the iOS app.
+ * Settings sections "Synchronisierung" and "Backup" (DataSection.swift). There is no iCloud on Android: several devices
+ * share a plan over the own server ([ServerSync]); the backup is compatible with the iOS app.
  */
 @Composable
 fun DataSection() {
@@ -58,17 +58,19 @@ fun DataSection() {
 
     Section(
         header = L("Synchronisierung"),
-        footer = tr(
-            "Die Daten bleiben auf diesem Gerät. Für ein neues Gerät oder den Wechsel vom iPhone exportierst du ein Backup und importierst es dort.",
-            "Data stays on this device. For a new device or when switching from the iPhone, export a backup and import it there.",
+        footer = if (ServerSync.connected) null else tr(
+            "Mit einem Server zeigen mehrere Geräte denselben Plan. Ohne Server bleiben die Daten auf diesem Gerät.",
+            "With a server, several devices show the same plan. Without one, the data stays on this device.",
         ),
     ) {
-        ListRow(L("Synchronisierung"), trailing = {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.PhoneAndroid, null, tint = Tok.orange, modifier = Modifier.size(18.dp))
-                Text(L("Nur auf diesem Gerät"), color = Tok.orange, style = MaterialTheme.typography.bodyMedium)
-            }
-        })
+        val nav = LocalNav.current
+        ListRow(
+            tr("Server", "Server"),
+            serverSummary(),
+            leading = { Icon(if (ServerSync.connected) Icons.Filled.CloudDone else Icons.Filled.CloudOff, null, tint = if (ServerSync.connected) Tok.accent else Tok.orange, modifier = Modifier.size(22.dp)) },
+            chevron = true,
+            onClick = { nav.push { ServerScreen() } },
+        )
     }
 
     Section(

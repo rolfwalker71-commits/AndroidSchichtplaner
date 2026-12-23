@@ -38,6 +38,7 @@ object CalendarSync {
     private const val TAG = "CalendarSync"
     const val MARKER = "shiftplanner:"
     const val CALENDAR_TITLE = "Shiftplanner"
+    private const val SERVER_MARKER = "Geplant mit Schichtklar"
 
     private val io = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
@@ -124,6 +125,9 @@ object CalendarSync {
         }
     }
 
+    /** Waits (max. 30 s) until everything queued so far is written. Not on the main thread. */
+    fun await() { runCatching { io.submit {}.get(30, java.util.concurrent.TimeUnit.SECONDS) } }
+
     // ---- internals --------------------------------------------------------------------------------------------
 
     private data class Ev(val id: Long, val title: String?, val description: String?, val allDay: Boolean, val start: Long, val end: Long)
@@ -143,7 +147,11 @@ object CalendarSync {
         val result = HashMap<String, Long?>()
         val wanted = HashSet<String>()
 
+        // The server may write into the very same calendar (e.g. via DAVx5). Those days are already there: no second entry.
+        val fromServer = if (ServerSync.connected) serverDays(ctx, calendarId, from, to) else emptySet()
+
         for (s in shifts) {
+            if (s.date in fromServer) continue // an own entry of that day is removed below
             if (s.date < fromKey || s.date > toKey) continue
             wanted += s.date
             val events = existing[s.date] ?: mutableListOf()
@@ -209,6 +217,22 @@ object CalendarSync {
                 val desc = c.getString(2)
                 val key = dateKey(desc) ?: continue
                 out.getOrPut(key) { mutableListOf() } += Ev(c.getLong(0), c.getString(1), desc, c.getInt(3) == 1, c.getLong(4), if (c.isNull(5)) 0 else c.getLong(5))
+            }
+        }
+        return out
+    }
+
+    /** Days with an entry written by the server (its descriptions end with [SERVER_MARKER]). */
+    private fun serverDays(ctx: Context, calendarId: Long, from: LocalDate, to: LocalDate): Set<String> {
+        val out = HashSet<String>()
+        ctx.contentResolver.query(
+            Events.CONTENT_URI, arrayOf(Events.DTSTART, Events.ALL_DAY),
+            "${Events.CALENDAR_ID} = ? AND ${Events.DELETED} = 0 AND ${Events.DTSTART} >= ? AND ${Events.DTSTART} < ? AND ${Events.DESCRIPTION} LIKE ?",
+            arrayOf(calendarId.toString(), from.minusDays(1).atStartOfDay().epochMillis().toString(), to.plusDays(2).atStartOfDay().epochMillis().toString(), "%$SERVER_MARKER%"), null,
+        )?.use { c ->
+            while (c.moveToNext()) {
+                val zone = if (c.getInt(1) == 1) ZoneOffset.UTC else ZoneId.systemDefault()
+                out += DayKey.key(java.time.Instant.ofEpochMilli(c.getLong(0)).atZone(zone).toLocalDate())
             }
         }
         return out

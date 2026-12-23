@@ -40,6 +40,11 @@ android {
 
     buildTypes {
         debug {
+            // -Pminify: debug build shrunk like the release, to test R8 against a local http server
+            if (providers.gradleProperty("minify").isPresent) {
+                isMinifyEnabled = true
+                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            }
             providers.gradleProperty("updateApi").orNull?.let { buildConfigField("String", "UPDATE_API", "\"$it\"") }
         }
         release {

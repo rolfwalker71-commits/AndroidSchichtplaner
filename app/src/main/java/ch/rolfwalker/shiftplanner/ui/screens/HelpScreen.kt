@@ -37,6 +37,7 @@ private val cards: List<Pair<String, String>> = listOf(
     "Nachtdienst" to "Endet die Zeit vor dem Start (z. B. 22:00–06:00), liegt die Schicht über Mitternacht.",
     "Erinnerungen" to "Am Vortag und vor Dienstbeginn. Zeit und Vorlauf stellst du unter Mehr › Einstellungen ein.",
     "Kalender-Sync" to "Die App trägt deine Schichten in einen Kalender ein (iCloud, Google, CalDAV, Exchange). Änderungen werden sofort übernommen.",
+    "Mehrere Geräte" to "Unter Mehr › Einstellungen › Server verbindest du die App mit deinem Server. Alle verbundenen Geräte zeigen dann dieselben Schichten und Bilder. Ohne Internet planst du weiter, der Abgleich folgt später.",
     "Widgets und Live Activity" to "Widgets: Home-Bildschirm gedrückt halten, «+» tippen, «Shiftplanner» wählen. Während einer Schicht zeigt die Live Activity die Restzeit.",
     "Feiertage" to "Feiertage erscheinen rot im Kalender. Die Region (Kanton Uri oder Bund) stellst du unter Mehr › Einstellungen ein.",
     "Jahresübersicht" to "Unter Mehr › Jahresübersicht siehst du Arbeitstage, Nachtdienste, Wochenenden, Feiertage und freie Tage pro Jahr.",

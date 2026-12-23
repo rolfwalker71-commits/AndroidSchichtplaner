@@ -47,13 +47,14 @@ object Store {
         data = runCatching { AppJson.decodeFromString(PlanData.serializer(), file.readText()) }.getOrElse { data }
     }
 
-    private fun persist(new: PlanData, notify: Boolean = true) {
+    private fun persist(new: PlanData, notify: Boolean = true, then: (() -> Unit)? = null) {
         data = new
         val text = AppJson.encodeToString(PlanData.serializer(), new)
         io.execute {
             val tmp = File(file.parentFile, "data.json.tmp")
             tmp.writeText(text)
             tmp.renameTo(file)
+            then?.invoke()
         }
         if (notify) changed()
     }
@@ -197,6 +198,9 @@ object Store {
 
     fun upsertVacation(v: VacationPlan) = persist(data.copy(vacations = data.vacations.filterNot { it.uuid == v.uuid } + v))
     fun deleteVacation(uuid: String) = persist(data.copy(vacations = data.vacations.filterNot { it.uuid == uuid }))
+
+    /** Takes over the plan from the server; [then] runs on the I/O thread once it is on disk. */
+    fun applyServer(new: PlanData, then: () -> Unit) = persist(new, notify = new != data, then = then)
 
     /** Replace everything (backup restore). */
     fun replaceAll(new: PlanData) = persist(new)

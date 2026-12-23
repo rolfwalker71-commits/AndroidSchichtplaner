@@ -100,7 +100,8 @@ fun PlanScreen() {
                     cellHeight = MonthMath.cellHeight(available, month, reserved = 245f).dp,
                     wishes = MonthMath.wishesByDay(data.wishes),
                     plannedVacation = MonthMath.vacationStatusByDay(data.vacations),
-                    onTap = ::apply,
+                    // Not `::apply`: function references are equal even when the captured selection differs, so Compose kept the first one.
+                    onTap = { apply(it) },
                 )
                 val hint = when {
                     erase -> L("Tage antippen, um die Schicht zu entfernen.")

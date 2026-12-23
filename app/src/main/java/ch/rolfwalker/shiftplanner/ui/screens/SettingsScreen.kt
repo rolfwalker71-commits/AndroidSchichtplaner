@@ -54,6 +54,7 @@ import ch.rolfwalker.shiftplanner.services.CalendarInfo
 import ch.rolfwalker.shiftplanner.services.CalendarSync
 import ch.rolfwalker.shiftplanner.services.LiveShift
 import ch.rolfwalker.shiftplanner.services.NotificationService
+import ch.rolfwalker.shiftplanner.services.ServerSync
 import ch.rolfwalker.shiftplanner.services.SyncCoordinator
 import ch.rolfwalker.shiftplanner.ui.ListRow
 import ch.rolfwalker.shiftplanner.ui.ListScreen
@@ -316,7 +317,15 @@ fun SettingsScreen() {
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false },
         title = { Text(L("Alle Schichten und Schichtarten löschen?")) },
-        text = { Text(L("Das kann nicht rückgängig gemacht werden. Kalendereinträge der App werden ebenfalls entfernt.")) },
+        text = {
+            Text(
+                L("Das kann nicht rückgängig gemacht werden. Kalendereinträge der App werden ebenfalls entfernt.") +
+                    if (ServerSync.connected) "\n\n" + ch.rolfwalker.shiftplanner.data.tr(
+                        "Das gilt nur für dieses Gerät: Es wird vom Server getrennt, der gemeinsame Plan dort bleibt erhalten.",
+                        "This only affects this device: it is disconnected from the server, the shared plan there is kept.",
+                    ) else "",
+            )
+        },
         confirmButton = {
             TextButton(onClick = { confirmDelete = false; deleteAll(ctx) }) { Text(L("Alles löschen"), color = Tok.red) }
         },
@@ -377,6 +386,7 @@ private fun Footnote(text: String, color: androidx.compose.ui.graphics.Color = T
 
 /** Deletes all shifts, types, wishes, swaps, time entries and vacations (and the app's calendar entries). */
 private fun deleteAll(ctx: Context) {
+    ServerSync.disconnect(ctx) // only this device is cleared, the shared plan on the server stays
     if (Settings.calendarSync) CalendarSync.removeAllEvents(ctx)
     Store.data.shiftTypes.forEach { ShiftImages.delete(it.uuid) }
     Store.replaceAll(PlanData())
