@@ -49,7 +49,7 @@ automatische Wecker.
 - **In-App-Update** (`update/`): Es liest `releases/latest` aus dem nun öffentlichen Repo. Die API antwortet mit HTTP 200.
   **Den Update-Ablauf in der App habe ich noch nicht durchgespielt.**
 
-## Server-Abgleich (Stand 23.12.2026, noch nicht veröffentlicht)
+## Server-Abgleich (Stand 23.12.2026, veröffentlicht als Build 2026122301)
 - Schichten, Schichtarten und Bilder werden über den Server abgeglichen (Einstellungen › Server, Code aus der Web-Version).
 - **Geprüft mit zwei Emulatoren und einem lokalen Testserver:** Änderungen in beide Richtungen, offline, im Hintergrund, Datenverlust auf einem Gerät, Zielkalender je Tag genau ein Eintrag.
 - **Nicht geprüft:** echtes Gerät, Live-Server, Google- oder CalDAV-Konto als Zielkalender.
